@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #faf6ee;
+  --color-panel: #fffdf9;
+  --color-raised: #f3ecdf;
+  --color-line: #e6dccb;
+  --color-ink: #22324a;
+  --color-soft: #474e5c;
+  --color-mute: #686662;
+  --color-blue: #1f57a8;
+  --color-blue-lift: #1a4c95;
+  --color-violet: #6b46c1;
+  --color-ok: #2e9e68;
+  --color-short: #d8434f;
+  --color-extra: #dba11c;
+  --color-fix: #df7425;
+  --color-off: #8a93a8;
+  --color-present: #1f57a8;
+  --color-late: #c98500;
+  --color-absent: #c8324f;
+  --color-navy: #22324a;
+  --color-gold: #b4573d;
+  --color-gold-text: #97442d;
+  --color-gold-lift: #e9b65c;
+  --color-bad: #b02339;
+  --color-good: #14714a;
+  --color-warn: #9a4705;
+  --color-sim: #5a36ab;
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "Quicksand Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  /* Quicksand is light and round, so every weight sits one step heavier. */
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --radius-card: 14px;
+  --radius-ctl: 9px;
+  --shadow-card: 0 1px 2px rgb(74 52 30 / 0.06), 0 6px 18px -10px rgb(74 52 30 / 0.16);
+}
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-base); color: var(--color-ink); font-family: var(--font-sans); font-weight: 500; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+h1 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+.font-serif, h1 { font-variant-numeric: lining-nums; }
+button, [role="button"], select, summary { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-blue-lift); outline-offset: 2px; }
+::selection { background: rgb(227 176 75 / 0.45); }
+.tnum { font-variant-numeric: tabular-nums; }
+.shell-bg { background: var(--color-base); }
+/* Cards that lead somewhere rise slightly under the pointer. */
+.lift { transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms; }
+.lift:hover { transform: translateY(-2px); border-color: rgb(180 87 61 / 0.45); box-shadow: 0 2px 4px rgb(74 52 30 / 0.06), 0 14px 26px -14px rgb(74 52 30 / 0.3); }
+/* Navy areas (sidebar, sign-in panel, highlights) swap the palette, so the same components stay readable on them. */
+.on-navy { --color-base: #22324a; --color-panel: #2a3c57; --color-raised: #31445f; --color-line: #42556f; --color-ink: #fffdf9; --color-soft: #e2dfd8; --color-mute: #bcc3cc; --color-blue-lift: #e9b65c; --color-blue: #e9b65c; background: #22324a; color: #fffdf9; color-scheme: dark; }
+
+dialog { margin: auto; color: inherit; }
+dialog::backdrop { background: rgb(34 50 74 / 0.5); }
+dialog[open] { animation: rise 180ms ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton { background: linear-gradient(90deg, var(--color-panel) 25%, var(--color-raised) 50%, var(--color-panel) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+@keyframes scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+
+.recharts-wrapper :focus { outline: none; }
+.leaflet-container { font-family: inherit; background: var(--color-panel); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Wide tables scroll inside their card instead of stretching the page. */
+@layer base { .grid > * { min-width: 0; } }
+
+/* The photo in a page header ends in a hand-drawn curve instead of a fade. */
+.photo-curve { clip-path: ellipse(100% 135% at 100% 46%); }
+@media (max-width: 767px) { .photo-curve { clip-path: ellipse(92% 100% at 50% 0%); } }
+/* A day drawn as a path: stops on a dotted line. */
+.day-path > li { position: relative; }
+.day-path > li::before { content: ""; position: absolute; left: 96px; top: 0; bottom: 0; border-left: 2px dotted #d3c3aa; }
+.day-path > li:first-child::before { top: 28px; }
+.day-path > li:last-child::before { bottom: calc(100% - 28px); }
+.day-path > li:only-child::before { display: none; }
