@@ -32,7 +32,7 @@ function View({ me }: { me: Me }) {
       {student && (
         <Card title="Face verification consent" action={<Badge tone={given ? "green" : "grey"}>{given ? "Given" : student.consent_status === "withdrawn" ? "Withdrawn" : "Not given"}</Badge>}>
           <div className="space-y-3 text-sm text-soft">
-            <p>{settings.demo_mode ? "In demo mode no face is analysed. S.Campus stores only a random token that stands in for a real reference." : "With your consent, a verification provider keeps an encrypted reference and S.Campus stores only its ID. Photographs are never stored."}</p>
+            <p>{settings.demo_mode ? "In demo mode no face is analysed. Campus stores only a random token that stands in for a real reference." : "With your consent, a verification provider keeps an encrypted reference and Campus stores only its ID. Photographs are never stored."}</p>
             <p>Teachers and administrators cannot see your reference. Withdrawing deletes it straight away, and you can always ask your teacher to verify you by hand.</p>
             {student.consent_at && <p className="text-xs text-mute">Last changed {fmtDate(student.consent_at)}</p>}
             {error && <p role="alert" className="text-bad">{error}</p>}

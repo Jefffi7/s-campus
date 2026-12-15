@@ -1,4 +1,4 @@
--- S.Campus schema. Lives in its own schema so that Supabase's public REST API never exposes it.
+-- Campus schema. Lives in its own schema so that Supabase's public REST API never exposes it.
 create schema if not exists campusiq;
 set local search_path = campusiq, public;
 

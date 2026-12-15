@@ -5,7 +5,7 @@ import { Empty } from "./ui";
 export type Insight = { id: string; level: "critical" | "warning" | "opportunity" | "info"; area: string; title: string; detail: string; room_id?: string; href?: string };
 export const LEVEL = { critical: ["Out of service", CircleAlert, "#d8434f"], opportunity: ["Can be solved now", ArrowLeftRight, "#6b46c1"], warning: ["Needs attention", TriangleAlert, "#c9610f"], info: ["Good to know", Info, "#1f57a8"] } as const;
 export function InsightList({ items }: { items: Insight[] }) {
-  if (!items.length) return <Empty title="Nothing to report">S.Campus found no shortages, idle stock or open issues.</Empty>;
+  if (!items.length) return <Empty title="Nothing to report">Campus found no shortages, idle stock or open issues.</Empty>;
   return (
     <ul className="divide-y divide-line/50">{items.map((i) => {
       const [label, Icon, color] = LEVEL[i.level];

@@ -35,7 +35,7 @@ function LocationStep({ session, demo, onPass }: { session: string; demo: boolea
   };
   return (
     <div className="space-y-4">
-      <p className="text-sm text-soft">{demo ? "Choose where the pretend student is standing. Your real location is not read." : "S.Campus compares your position with the campus boundary. GPS is approximate, so this is one check among several."}</p>
+      <p className="text-sm text-soft">{demo ? "Choose where the pretend student is standing. Your real location is not read." : "Campus compares your position with the campus boundary. GPS is approximate, so this is one check among several."}</p>
       {demo ? <div className="flex flex-wrap gap-2"><Button variant="primary" icon={MapPin} busy={busy === "inside"} disabled={!!busy} onClick={() => check("inside")}>Simulate on campus</Button><Button busy={busy === "outside"} disabled={!!busy} onClick={() => check("outside")}>Simulate off campus</Button></div>
         : <Button variant="primary" icon={MapPin} busy={!!busy} onClick={() => check()}>Check my location</Button>}
       {res && <Outcome r={res} />}
@@ -81,14 +81,14 @@ function FaceStep({ session, me, onDone, onManual }: { session: string; me: Me; 
   if (!demo)
     return (
       <div className="space-y-4">
-        <p className="text-sm text-soft">No face verification provider is connected to this college yet, so S.Campus cannot confirm your identity automatically. Your teacher can verify you instead. Your location result is sent with the request.</p>
+        <p className="text-sm text-soft">No face verification provider is connected to this college yet, so Campus cannot confirm your identity automatically. Your teacher can verify you instead. Your location result is sent with the request.</p>
         <Button variant="primary" onClick={onManual}>Ask for manual verification</Button>
       </div>
     );
   if (!consented)
     return (
       <div className="space-y-4">
-        <p className="text-sm text-soft">Face verification is optional and needs your consent. In demo mode no face is analysed and no picture leaves this device. S.Campus stores only a random token.</p>
+        <p className="text-sm text-soft">Face verification is optional and needs your consent. In demo mode no face is analysed and no picture leaves this device. Campus stores only a random token.</p>
         <p className="text-sm text-soft">You can withdraw at any time from your profile, or ask your teacher to verify you by hand.</p>
         {consent.error && <Outcome r={{ passed: false, reason: consent.error }} />}
         <div className="flex flex-wrap gap-2"><Button variant="primary" busy={consent.busy} onClick={() => consent.run(() => api("/consent", { body: { given: true } }))}>I consent</Button><Button onClick={onManual}>Use manual verification</Button></div>

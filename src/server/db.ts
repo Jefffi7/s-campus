@@ -3,7 +3,7 @@ import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export type Q = <T = any>(sql: string, params?: unknown[]) => Promise<T[]>;
-export type Actor = { id: string; role: "student" | "teacher" | "admin" };
+export type Actor = { id: string; role: "student" | "teacher" | "admin"; is_demo?: boolean };
 
 interface Driver {
   tx<T>(fn: (q: Q, exec: (sql: string) => Promise<void>) => Promise<T>): Promise<T>;
@@ -98,7 +98,7 @@ function ready() {
 /** Runs with the caller's identity. Row-level security applies to every statement. */
 export async function asUser<T>(actor: Actor, fn: (q: Q) => Promise<T>): Promise<T> {
   return (await ready()).tx(async (q) => {
-    await q("select set_config('search_path','campusiq, public',true), set_config('app.user_id',$1,true), set_config('app.role',$2,true)", [actor.id, actor.role]);
+    await q("select set_config('search_path','campusiq, public',true), set_config('app.user_id',$1,true), set_config('app.role',$2,true), set_config('app.demo_viewer',$3,true)", [actor.id, actor.role, process.env.VERCEL && actor.is_demo ? "on" : "off"]);
     await q("set local role campus_app");
     return fn(q);
   });

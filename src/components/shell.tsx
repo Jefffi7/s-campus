@@ -12,7 +12,7 @@ import { ErrorState, PageSkeleton } from "./ui";
 
 type Item = [href: string, label: string, icon: LucideIcon];
 const NAV: Record<Me["user"]["role"], [string, Item[]][]> = {
-  student: [["", [["/student", "Home", Gauge], ["/student/attendance", "Attendance", ScanFace], ["/campus", "Campus", Map], ["/student/history", "History", History], ["/overview", "Campus overview", Landmark], ["/resources", "Resources", Boxes], ["/report", "Report an issue", Wrench]]]],
+  student: [["", [["/student", "Home", Gauge], ["/student/attendance", "Attendance", ScanFace], ["/campus", "Digital twin", Map], ["/student/history", "History", History], ["/overview", "Campus overview", Landmark], ["/resources", "Resources", Boxes], ["/report", "Report an issue", Wrench]]]],
   teacher: [
     ["", [["/teacher", "Dashboard", Gauge], ["/overview", "Campus overview", Landmark], ["/campus", "Digital twin", Map]]],
     ["Teaching", [["/teacher/classes", "Classes", CalendarDays], ["/teacher/attendance", "Attendance", ScanFace]]],

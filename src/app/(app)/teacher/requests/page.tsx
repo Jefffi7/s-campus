@@ -8,7 +8,7 @@ export default function Page() {
   const [n, setN] = useState(0);
   return (
     <>
-      <PageHeader title="Resource requests" sub="Ask for what a room needs. S.Campus looks for spare items on campus before anyone buys new ones." />
+      <PageHeader title="Resource requests" sub="Ask for what a room needs. Campus looks for spare items on campus before anyone buys new ones." />
       <div className="grid items-start gap-4 lg:grid-cols-[420px_1fr]">
         <Card title="New request"><Load of={twin} skeleton={<Skeleton className="h-96" />}>{(t) => <RequestForm key={n} rooms={t.rooms} onDone={() => setN(n + 1)} />}</Load></Card>
         <Card title="Your requests" pad={false}><Load of={requests} skeleton={<Skeleton className="m-5 h-40" />}>{(rs) => rs.length ? <ul className="divide-y divide-line/50">{rs.map((r) => (

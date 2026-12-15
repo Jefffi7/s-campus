@@ -3,7 +3,7 @@ import { signIn, signOut } from "../auth.ts";
 import { getSettings } from "../attendance.ts";
 import { AppError, asSystem, audit, type Q } from "../db.ts";
 import { checkPassword, hashPassword } from "../password.ts";
-import { id, PUBLIC_HOST, rateLimit, route, text } from "../router.ts";
+import { id, rateLimit, route, text } from "../router.ts";
 import { campusNow } from "../time.ts";
 
 export const email = z.string({ error: "is required" }).trim().toLowerCase().pipe(z.email("is not a valid address").max(120));
@@ -13,7 +13,7 @@ route("GET", "/public", { public: true }, () =>
   asSystem(async (q) => {
     const s = await getSettings(q);
     const groups = await q("select id, name, department, semester from class_groups order by name");
-    return { college_name: s.college_name, demo_mode: s.demo_mode, registration: !(PUBLIC_HOST && s.demo_mode), groups };
+    return { college_name: s.college_name, demo_mode: s.demo_mode, groups };
   }));
 
 route("POST", "/auth/login", { public: true, body: z.object({ email, password: z.string().min(1, "is required").max(200) }) }, async ({ req, body, ip }) => {
@@ -40,7 +40,6 @@ const registration = z.object({ name: text(2, 80), email, password, role: z.enum
 route("POST", "/auth/register", { public: true, limit: [10, 3600], body: registration }, async ({ body }) => {
   const hash = await hashPassword(body.password);
   await asSystem(async (q) => {
-    if (PUBLIC_HOST && (await getSettings(q)).demo_mode) throw new AppError(403, "Accounts cannot be requested while this site is a public demo.");
     // Only members of the college get in, so an administrator activates every account.
     const u = await createUser(q, { ...body, active: false, hash });
     await audit(q, u.id, "user.registered", "user", u.id, { role: body.role });

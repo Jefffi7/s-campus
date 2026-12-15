@@ -11,7 +11,7 @@ export default function Page() {
   const line = (room: string, res: string) => twin.data?.rooms.find((r) => r.id === room)?.inventory.find((l) => l.resource_id === res);
   return (
     <>
-      <PageHeader title="Resource exchange" sub="S.Campus matches rooms that are short with rooms that have spare. A source room always keeps everything it needs."><LinkButton href="/admin/transfers" icon={Clock}>Transfers and history</LinkButton></PageHeader>
+      <PageHeader title="Resource exchange" sub="Campus matches rooms that are short with rooms that have spare. A source room always keeps everything it needs."><LinkButton href="/admin/transfers" icon={Clock}>Transfers and history</LinkButton></PageHeader>
       <Load of={plans}>{(ps) => (
         <>
           <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4"><Stat label="Shortages found" value={ps.length} /><Stat label="Solved by moving items" value={ps.filter((p) => !p.remaining).length} /><Stat label="Items to move" value={ps.reduce((n, p) => n + p.covered, 0)} /><Stat label="Items to buy or repair" value={ps.reduce((n, p) => n + p.remaining, 0)} /></div>

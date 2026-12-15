@@ -1,10 +1,10 @@
-# S.Campus
+# Campus
 
 The Intelligent Campus Ecosystem: attendance, a live 3D digital twin, inventory, resource exchange and maintenance for one college. Only its students and staff can sign in; there are no public pages.
 
 ## Run it
 
-Needs Node 20.9 or newer. No database to install: S.Campus runs an embedded PostgreSQL in `.data/` and fills it with a sample college on first start.
+Needs Node 20.9 or newer. No database to install: Campus runs an embedded PostgreSQL in `.data/` and fills it with a sample college on first start.
 
 ```powershell
 npm install
@@ -42,13 +42,13 @@ GPS can be spoofed and does not prove presence. Settings can also require the ro
 
 Connect a hosted PostgreSQL that sets `DATABASE_URL` (Neon from the Vercel Marketplace does), and set `APP_SECRET`. Functions run in the region in `vercel.json`; keep it near the database.
 
-While a Vercel site is in demo mode, anyone with the link can press a demo button. Demo accounts there cannot change accounts or settings or upload photos, and nobody can request an account. Do not enter real student information in a public demo. To take it over, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the Vercel project, redeploy, sign in, and turn demo mode off.
+While a Vercel site is in demo mode, anyone with the link can press a demo button. Demo accounts there cannot change accounts or settings or upload photos, and the database hides real people from them. Anyone can register, but a real administrator has to approve the account. To get that administrator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the Vercel project, redeploy, and sign in. Turn demo mode off before real use.
 
 Open pages refresh every 20 seconds on Vercel, rather than instantly.
 
 ### Supabase
 
-Set `DATABASE_URL` to the project's Postgres connection string. Tables go into their own `campusiq` schema with row-level security. This has not been tested against a Supabase project. S.Campus uses Supabase as a database only: sign-in is its own, and maintenance photos are stored in Postgres, not Supabase Storage.
+Set `DATABASE_URL` to the project's Postgres connection string. Tables go into their own `campusiq` schema with row-level security. This has not been tested against a Supabase project. Campus uses Supabase as a database only: sign-in is its own, and maintenance photos are stored in Postgres, not Supabase Storage.
 
 ## Sessions
 

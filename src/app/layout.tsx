@@ -5,7 +5,7 @@ import "@fontsource-variable/quicksand/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "S.Campus", template: "%s | S.Campus" },
+  title: { default: "Campus", template: "%s | Campus" },
   description: "Attendance, classrooms and equipment for students and faculty.",
   robots: { index: false, follow: false },
 };

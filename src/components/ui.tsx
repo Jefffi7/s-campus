@@ -35,7 +35,7 @@ export function Card({ title, action, children, className, pad = true }: { title
 }
 /** Every page opens with the same photo. `greeting` gives the dashboards a taller version. */
 export function PageHeader({ title, sub, children, greeting }: { title: string; sub?: ReactNode; children?: ReactNode; greeting?: boolean }) {
-  useEffect(() => { document.title = `${title} | S.Campus`; }, [title]);
+  useEffect(() => { document.title = `${title} | Campus`; }, [title]);
   return (
     <header className={clsx("relative mb-6 overflow-hidden rounded-[22px] bg-[#f1e3cf] md:flex md:items-center", greeting ? "md:min-h-[256px]" : "md:min-h-[176px]")}>
       <div className={clsx("photo-curve relative w-full md:absolute md:inset-y-0 md:right-0 md:h-full md:w-[56%]", greeting ? "h-44" : "h-32")}>

@@ -145,3 +145,20 @@ test("maintenance: confirming removes from working stock, repairing returns it",
   await go({ status: "resolved", outcome: "repaired" });
   assert.deepEqual(await state(), [34, 0, 0]);
 });
+
+test("on a public site, demo accounts never see real people", async () => {
+  const [g] = await asSystem((q) => q("select id from class_groups order by name limit 1"));
+  const { createUser } = await import("../src/server/routes/account.ts");
+  const real = await asSystem((q) => createUser(q, { name: "Real Person", email: "real@person.example", role: "student", class_group_id: g.id, active: true, hash: "x" }));
+  await asSystem((q) => q("insert into audit_logs (user_id, action, entity_type, details) values ($1, 'test.real', 'user', '{}')", [real.id]));
+  const seen = (a: A & { is_demo?: boolean }) => asUser(a, async (q) => Promise.all([
+    q("select 1 from users where id = $1", [real.id]), q("select 1 from students where user_id = $1", [real.id]),
+    q("select 1 from people where id = $1", [real.id]), q("select 1 from audit_logs where user_id = $1", [real.id]),
+  ]).then((x) => x.map((y) => y.length)));
+  process.env.VERCEL = "1";
+  try {
+    assert.deepEqual(await seen({ ...admin, is_demo: true }), [0, 0, 0, 0]);
+    assert.deepEqual(await seen({ ...admin, is_demo: false }), [1, 1, 1, 1]);
+  } finally { delete process.env.VERCEL; }
+  assert.deepEqual(await seen({ ...admin, is_demo: true }), [1, 1, 1, 1]);
+});

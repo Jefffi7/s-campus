@@ -1,5 +1,5 @@
 /**
- * Face verification providers. S.Campus ships only the simulated one, for demo mode.
+ * Face verification providers. Campus ships only the simulated one, for demo mode.
  * To go live, implement FaceVerifier with a certified liveness and matching service and return it below.
  * A live provider must run its own liveness capture. Never accept an uploaded photograph here.
  */

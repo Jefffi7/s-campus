@@ -1,10 +1,9 @@
 "use client";
-import { FlaskConical, GraduationCap, Presentation, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { FlaskConical, GraduationCap, Presentation, ShieldCheck, UserPlus } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useSWRConfig } from "swr";
-import { Button, Input, useAction } from "@/components/ui";
+import { Button, Input, LinkButton, useAction } from "@/components/ui";
 import { api, useApi } from "@/lib/client";
 const ROLES = [["student", "Student", GraduationCap], ["teacher", "Teacher", Presentation], ["admin", "Admin", ShieldCheck]] as const;
 /** Only follows links inside this site, and only to pages the role can open. */
@@ -14,7 +13,7 @@ function destination(next: string | null, role: string) {
   return area && area !== role ? `/${role}` : next;
 }
 function View() {
-  const info = useApi<{ demo_mode: boolean; registration: boolean; college_name: string }>("/public");
+  const info = useApi<{ demo_mode: boolean; college_name: string }>("/public");
   const next = useSearchParams().get("next"), router = useRouter();
   const { mutate } = useSWRConfig();
   const [f, set] = useState({ email: "", password: "" }), [which, setWhich] = useState("");
@@ -34,7 +33,8 @@ function View() {
         <Input label="Email" type="email" autoComplete="email" required value={f.email} onChange={(e) => set({ ...f, email: e.target.value })} /><Input label="Password" type="password" autoComplete="current-password" required value={f.password} onChange={(e) => set({ ...f, password: e.target.value })} />
         {error && <p role="alert" className="rounded-ctl bg-short/10 px-3 py-2 text-sm text-bad">{error}</p>}
         <Button type="submit" variant="primary" size="lg" className="w-full" busy={busy && !which}>Sign in</Button>
-        {info.data?.registration && <p className="text-sm text-mute">No account yet? <Link href="/register" className="text-blue-lift hover:underline">Request one</Link></p>}
+        <LinkButton href="/register" size="lg" className="w-full" icon={UserPlus}>Register a new account</LinkButton>
+        <p className="text-sm text-mute">Students and teachers can register. An administrator approves each account.</p>
       </form>
       {info.data?.demo_mode && <section id="demo" className="border-t border-line pt-6">
         <h2 className="flex items-center gap-2 font-serif text-xl font-semibold"><FlaskConical className="size-5 text-gold" />Demo mode</h2><p className="mt-1 text-sm text-mute">Try a role with sample data. These buttons disappear when an administrator turns demo mode off.</p>
